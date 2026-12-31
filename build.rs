@@ -140,9 +140,9 @@ fn build_company() {
                 Promotion,
             }
 
-            impl TryFrom<&str> for CompanyMessageId {
-                type Error = &'static str;
-                fn try_from(key: &str) -> Result<Self, Self::Error> {
+            impl std::str::FromStr for CompanyMessageId {
+                type Err = &'static str;
+                fn from_str(key: &str) -> Result<Self, Self::Err> {
                     Ok(match key {
                         "c-await" => CompanyMessageId::Await,
                         "c-receiving" => CompanyMessageId::Receiving,
@@ -154,6 +154,13 @@ fn build_company() {
                         "c-promotion" => CompanyMessageId::Promotion,
                         _ => return Err("Unknown company id"),
                     })
+                }
+            }
+
+            impl TryFrom<&str> for CompanyMessageId {
+                type Error = &'static str;
+                fn try_from(key: &str) -> Result<Self, Self::Error> {
+                    key.parse()
                 }
             }
 
@@ -239,9 +246,9 @@ fn build_primer() {
                 DotCall,
             }
 
-            impl TryFrom<&str> for PrimerId {
-                type Error = &'static str;
-                fn try_from(key: &str) -> Result<Self, Self::Error> {
+            impl std::str::FromStr for PrimerId {
+                type Err = &'static str;
+                fn from_str(key: &str) -> Result<Self, Self::Err> {
                     Ok(match key {
                         "loops" => PrimerId::Loops,
                         "comments" => PrimerId::Comments,
@@ -266,6 +273,13 @@ fn build_primer() {
                         "dot-call" => PrimerId::DotCall,
                         _ => return Err("Unknown primer id"),
                     })
+                }
+            }
+
+            impl TryFrom<&str> for PrimerId {
+                type Error = &'static str;
+                fn try_from(key: &str) -> Result<Self, Self::Error> {
+                    key.parse()
                 }
             }
 
@@ -375,9 +389,9 @@ fn build_function_docs() {
                 ShortReceive,
             }
 
-            impl TryFrom<&str> for FunctionDocId {
-                type Error = String;
-                fn try_from(key: &str) -> Result<Self, Self::Error> {
+            impl std::str::FromStr for FunctionDocId {
+                type Err = String;
+                fn from_str(key: &str) -> Result<Self, Self::Err> {
                     Ok(match key {
                         "left-forward" => FunctionDocId::LeftForward,
                         "scan" => FunctionDocId::Scan,
@@ -424,6 +438,13 @@ fn build_function_docs() {
                         "s-receive" => FunctionDocId::ShortReceive,
                         _ => return Err(format!("Unknown function doc id: `{}`", key)),
                     })
+                }
+            }
+
+            impl TryFrom<&str> for FunctionDocId {
+                type Error = String;
+                fn try_from(key: &str) -> Result<Self, Self::Error> {
+                    key.parse()
                 }
             }
 
@@ -509,9 +530,9 @@ fn build_colony() {
                 Vault,
             }
 
-            impl TryFrom<&str> for ColonyMessageId {
-                type Error = String;
-                fn try_from(key: &str) -> Result<Self, Self::Error> {
+            impl std::str::FromStr for ColonyMessageId {
+                type Err = String;
+                fn from_str(key: &str) -> Result<Self, Self::Err> {
                     Ok(match key {
                         "primer-intro" => ColonyMessageId::PrimerIntro,
                         "pathfinders" => ColonyMessageId::Pathfinders,
@@ -534,6 +555,13 @@ fn build_colony() {
                         "vault" => ColonyMessageId::Vault,
                         _ => return Err(format!("Unknown colony id: {}", key)),
                     })
+                }
+            }
+
+            impl TryFrom<&str> for ColonyMessageId {
+                type Error = String;
+                fn try_from(key: &str) -> Result<Self, Self::Error> {
+                    key.parse()
                 }
             }
 
